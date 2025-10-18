@@ -1,0 +1,36 @@
+# 1) .gitignore a nivel raíz
+@"
+# sistema
+.DS_Store
+Thumbs.db
+
+# python
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/.pytest_cache/
+
+# node/nuxt
+frontend/node_modules/
+frontend/.nuxt/
+frontend/.output/
+frontend/.cache/
+frontend/.vercel/
+frontend/.nitro/
+frontend/.env.local
+
+# data local
+backend/uploads/
+backend/storage/chroma/
+backend/storage/chunks/
+
+# envs
+backend/.env
+frontend/.env
+"@ | Out-File -Encoding utf8 .gitignore
+
+# 2) .gitkeep para carpetas vacías (para que existan en el repo)
+New-Item -ItemType File backend\uploads\.gitkeep -Force | Out-Null
+New-Item -ItemType File backend\storage\chroma\.gitkeep -Force | Out-Null
+New-Item -ItemType File backend\storage\chunks\.gitkeep -Force | Out-Null
+
